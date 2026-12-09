@@ -11,6 +11,7 @@ import { createExperience } from './scene.js';
 import { initShop } from './shop.js';
 import { initRack } from './rack.js';
 import { initInquiry } from './inquiry.js';
+import { initChatbot } from './chatbot.js';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -301,6 +302,12 @@ async function boot() {
   });
 
   const inquiry = initInquiry({ audio, showToast });
+
+  initChatbot({
+    audio,
+    onOpenInquiry: (opts) => inquiry.openModal(opts),
+    onScrollTo: (target) => lenis.scrollTo(target),
+  });
 
   initShop({
     cutouts: experience.cutouts,
