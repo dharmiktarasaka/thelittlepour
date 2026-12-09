@@ -3,9 +3,9 @@ const KNOWLEDGE_BASE = [
     keys: ['explore', 'product', 'collection', 'catalog', 'what do you sell', 'items'],
     intro: 'We make four kinds of pieces:',
     bullets: [
-      { label: 'Resin keychains', action: 'ask', query: 'Keychains' },
-      { label: 'Resin pendants', action: 'ask', query: 'Pendants' },
-      { label: 'Resin bookmarks', action: 'ask', query: 'Bookmarks' },
+      { label: 'Resin keychains', action: 'scroll', target: '#shop' },
+      { label: 'Resin pendants', action: 'scroll', target: '#shop' },
+      { label: 'Resin bookmarks', action: 'scroll', target: '#shop' },
       { label: 'Custom creations', action: 'ask', query: 'Request a custom design' },
     ],
     outro: 'What are you looking for? You can type something like “initial keychain” or “floral bookmark”.',
@@ -240,7 +240,13 @@ export function initChatbot({ audio, onOpenInquiry, onScrollTo }) {
   quickReplies.addEventListener('click', (e) => {
     const btn = e.target.closest('.quick-pill');
     if (!btn) return;
-    handleQuestion(btn.dataset.q || btn.textContent);
+    const q = btn.dataset.q || btn.textContent;
+    if (q.toLowerCase() === 'keychains') {
+      setOpen(false);
+      onScrollTo?.('#shop');
+      return;
+    }
+    handleQuestion(q);
   });
 
   form.addEventListener('submit', (e) => {
