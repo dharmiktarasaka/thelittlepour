@@ -325,3 +325,9 @@ body {
   .admin-header { padding: 14px 16px; }
   .search-input { min-width: 100%; }
 }
+
+.brand-logo {
+  height: 46px;
+  width: auto;
+  display: block;
+}
