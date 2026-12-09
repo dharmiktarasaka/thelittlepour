@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>The Little Pour — Kids Resin Keychain Studio</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23E6BEC2' stroke='%23D4AF5A' stroke-width='3'/%3E%3Ctext x='32' y='40' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-size='26' fill='%23261F1B'%3ELP%3C/text%3E%3C/svg%3E" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,500;0,700;0,900;1,900&family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Pacifico&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!-- Preloader -->
+    <div id="preloader" class="preloader" aria-live="polite">
+      <canvas id="preloader-canvas"></canvas>
+      <div class="preloader-ui">
+        <div class="preloader-badge">
+          <span class="brand-crest">LP</span>
+          <span class="mono-tag">THE LITTLE POUR • KIDS</span>
+        </div>
+        <div class="preloader-center">
+          <div class="preloader-status" id="preloader-status">POURING CRYSTAL RESIN...</div>
+          <div class="preloader-pct" id="preloader-pct">0%</div>
+          <div class="preloader-bar">
+            <div class="preloader-bar-fill" id="preloader-bar-fill"></div>
+          </div>
+        </div>
+        <div class="preloader-foot mono-tag">PREPARING 3D RESIN KEYCHAINS &amp; CHARMS</div>
+      </div>
+    </div>
+
+    <!-- Single Fixed 3D WebGL Canvas -->
+    <canvas id="webgl-canvas"></canvas>
+
+    <!-- Viewport Corner Crosshairs -->
+    <div class="crosshairs" aria-hidden="true">
+      <span class="ch ch-tl">+</span>
+      <span class="ch ch-tr">+</span>
+      <span class="ch ch-bl">+</span>
+      <span class="ch ch-br">+</span>
+    </div>
+
+    <!-- Fixed Top Navigation -->
+    <header class="topbar" id="topbar">
+      <a href="#hero" class="brand" data-nav="hero">
+        <span class="brand-crest">LP</span>
+        <span class="brand-sub">THE LITTLE POUR</span>
+      </a>
+
+      <nav class="nav-pill" aria-label="Primary">
+        <a href="#hero" class="nav-link is-active" data-section="hero">Charms</a>
+        <a href="#inside" class="nav-link" data-section="inside">Craft</a>
+        <a href="#shop" class="nav-link" data-section="shop">Shop</a>
+        <a href="#range" class="nav-link" data-section="range">Rack</a>
+        <a href="#qa" class="nav-link" data-section="qa">Q&amp;A</a>
+        <a href="#join" class="nav-link" data-section="join">Join</a>
+      </nav>
+
+      <div class="topbar-actions">
+        <button id="audio-toggle" class="pill-btn audio-btn" type="button" aria-pressed="false">
+          <span class="eq-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <span id="audio-label">OFF</span>
+        </button>
+
+        <button id="basket-btn" class="pill-btn basket-btn" type="button" aria-label="Open 3-Pack Gift Box">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 10h14l-1.5 9h-11z" />
+            <path d="M9 10l3-5 3 5" />
+          </svg>
+          <span class="basket-dots" id="basket-dots">
+            <i></i><i></i><i></i>
+          </span>
+        </button>
+
+        <button id="orders-btn" class="pill-btn" type="button" aria-label="View submitted inquiries and orders">
+          <span>ORDERS</span>
+          <span class="orders-count" id="orders-count">0</span>
+        </button>
+
+        <button id="open-inquiry-btn" class="cta-pill" type="button">Ask Inquiry</button>
+      </div>
+    </header>
+
+    <main id="smooth-content">
+      <!-- SECTION 1: HERO CAROUSEL -->
+      <section id="hero" class="section-hero" data-theme="light">
+        <canvas id="rings-canvas" aria-hidden="true"></canvas>
+
+        <div class="hero-top-hint mono-tag">
+          DRAG TO BROWSE &nbsp;•&nbsp; CLICK TO ZOOM &nbsp;•&nbsp; SCROLL TO EXPLORE
+        </div>
+
+        <div class="hero-stage-spacer" id="hero-drag-zone">
+          <!-- 3D resin keychains rendered on #webgl-canvas -->
+        </div>
+
+        <div class="hero-controls">
+          <button id="hero-prev" class="circle-arrow" type="button" aria-label="Previous keychain">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M15 18l-6-6 6-6" />
+            </svg>
+          </button>
+
+          <div class="hero-title-wrap">
+            <h1 class="hero-title" id="hero-title">
+              <span class="title-line">BLUSH</span>
+              <span class="title-line">HEART</span>
+            </h1>
+            <p class="hero-sub" id="hero-sub">Sweetheart blush resin charm with white blossom, gold flakes &amp; keyring</p>
+          </div>
+
+          <button id="hero-next" class="circle-arrow" type="button" aria-label="Next keychain">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M9 18l6-6-6-6" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="hero-index" id="hero-index">05</div>
+
+        <button id="autoplay-btn" class="autoplay-btn" type="button" aria-pressed="true">
+          <span class="autoplay-icon" id="autoplay-icon">II</span>
+          <span class="mono-tag">AUTOPLAY</span>
+        </button>
+      </section>
+
+      <!-- SECTION 2: CRAFT STORY ("CRAFT") -->
+      <section id="inside" class="section-inside" data-theme="dark">
+        <div class="inside-pin" id="inside-pin">
+          <div class="inside-bg-number" id="inside-bg-number">1</div>
+
+          <div class="inside-left">
+            <div class="chapter-progress">
+              <span class="chapter-badge" id="chapter-badge">01</span>
+              <div class="chapter-line"><div class="chapter-line-fill" id="chapter-line-fill"></div></div>
+              <span class="mono-tag">04</span>
+            </div>
+
+            <div class="chapter-kicker mono-tag" id="chapter-kicker">— CHAPTER 01 — THE POUR</div>
+            <h2 class="chapter-title" id="chapter-title">LITTLE GIFTS,<br />BIG SMILES</h2>
+            <p class="chapter-body" id="chapter-body">
+              Each kids keychain starts with crystal-clear, kid-safe resin poured into smooth silicone molds so every edge feels soft in little hands.
+            </p>
+          </div>
+
+          <div class="inside-hotspots" id="inside-hotspots">
+            <div class="hotspot hs-1" data-ch="0">
+              <span class="hs-dot"></span>
+              <div class="hs-card">
+                <div class="hs-label">GLASS-CLEAR RESIN</div>
+                <div class="hs-desc">Smooth rounded edges for kids</div>
+              </div>
+            </div>
+            <div class="hotspot hs-2" data-ch="0">
+              <span class="hs-dot"></span>
+              <div class="hs-card">
+                <div class="hs-label">GOLD KEYRING CLASP</div>
+                <div class="hs-desc">Clips easily onto school bags</div>
+              </div>
+            </div>
+            <div class="hotspot hs-3" data-ch="0">
+              <span class="hs-dot"></span>
+              <div class="hs-card">
+                <div class="hs-label">PRESSED BOTANICALS</div>
+                <div class="hs-desc">Real petals &amp; gold-leaf flakes</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="inside-rail" aria-label="Story chapters">
+            <button class="rail-item is-active" data-chapter="0" type="button">
+              <span class="rail-text"><strong>01 THE POUR</strong><small>Crystal-clear mold</small></span>
+              <span class="rail-node">01</span>
+            </button>
+            <button class="rail-item" data-chapter="1" type="button">
+              <span class="rail-text"><strong>02 PETALS</strong><small>Hand-placed blooms</small></span>
+              <span class="rail-node">02</span>
+            </button>
+            <button class="rail-item" data-chapter="2" type="button">
+              <span class="rail-text"><strong>03 GOLD LEAF</strong><small>Sparkle &amp; initials</small></span>
+              <span class="rail-node">03</span>
+            </button>
+            <button class="rail-item" data-chapter="3" type="button">
+              <span class="rail-text"><strong>04 UV CURE</strong><small>Backpack-ready shine</small></span>
+              <span class="rail-node">04</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- KIDS LIFESTYLE + PETAL STORM TRANSITION -->
+      <section id="storm" class="section-storm" data-theme="light">
+        <div class="storm-kids-card">
+          <div class="storm-kids-photo">
+            <img src="/products/kids-backpack.jpg" alt="Happy kids holding a backpack decorated with resin initial keychains" />
+          </div>
+          <div class="storm-kids-copy">
+            <div class="mono-tag muted-tag">MADE FOR SCHOOL BAGS &amp; PARTY FAVORS</div>
+            <h2 class="storm-kids-title">Little Gifts.<br /><em>Personal Memories.</em></h2>
+            <p>
+              Clip a custom initial, sparkling heart, or floral charm onto backpacks, pencil pouches, and lunchboxes—handcrafted to celebrate every kid's personality.
+            </p>
+            <a href="#shop" class="cta-pill" data-section="shop">Explore the collection</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 3A: SHOP — THE WALL ("PICK A CHARM") -->
+      <section id="shop" class="section-wall" data-theme="light">
+        <div class="wall-header">
+          <div>
+            <div class="mono-tag muted-tag">THE COLLECTION — PICK A CHARM, ANY CHARM</div>
+            <h2 class="display-heading">PICK A<br />CHARM</h2>
+          </div>
+          <p class="wall-hint">
+            Tap <strong>Ask Inquiry</strong> on any creation to request a quote or confirm your order, or hit <span class="inline-plus">+</span> to build a 3-Pack Gift Box.
+          </p>
+        </div>
+
+        <div class="wall-grid" id="wall-grid">
+          <!-- Populated by shop.js -->
+        </div>
+      </section>
+
+      <!-- SECTION 3B: SHOP — BUILD-A-BOX -->
+      <section id="build-box" class="section-box" data-theme="dark">
+        <div class="box-layout">
+          <div class="box-left">
+            <div class="mono-tag muted-light">BUILD-A-BOX — KIDS GIFT SET</div>
+            <h2 class="box-heading">
+              BUILD YOUR<br />
+              <span class="box-pill-num">3</span> PACK &amp;<br />
+              <span class="outline-text">GIFT SET</span>
+            </h2>
+
+            <div class="box-picker-grid" id="box-picker-grid">
+              <!-- Populated by shop.js -->
+            </div>
+
+            <div class="mono-tag muted-light box-foot-note">TAP A CHARM TO ADD IT TO YOUR GIFT TRAY</div>
+          </div>
+
+          <div class="box-right">
+            <div class="box-tray" id="box-tray">
+              <div class="tray-ring"></div>
+              <div class="tray-slots" id="tray-slots">
+                <div class="tray-slot is-empty" data-slot="0"><span>CHARM 01</span></div>
+                <div class="tray-slot is-empty" data-slot="1"><span>CHARM 02</span></div>
+                <div class="tray-slot is-empty" data-slot="2"><span>CHARM 03</span></div>
+              </div>
+            </div>
+
+            <button id="checkout-btn" class="checkout-btn" type="button" disabled>
+              <span id="checkout-label">PICK 3 CHARMS</span>
+              <span class="mono-tag">ASK INQUIRY →</span>
+            </button>
+            <div class="mono-tag muted-light" style="margin-top:12px;">CUSTOM QUOTE &amp; ORDER CONFIRMATION</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 4: THE RACK ("RANGE") -->
+      <section id="range" class="section-rack" data-theme="light">
+        <div class="rack-header">
+          <div>
+            <div class="mono-tag muted-tag" id="rack-counter-top">THE RACK — 11 CREATIONS</div>
+            <h2 class="display-heading">PICK YOUR<br />KEYCHAIN</h2>
+          </div>
+          <p class="wall-hint">
+            Drag the rail to browse. Tap any charm to spin it on its gold hook.
+          </p>
+        </div>
+
+        <div class="rack-stage">
+          <div class="rack-bg-word" aria-hidden="true">RESIN</div>
+          <div class="rack-rod" aria-hidden="true"></div>
+          <div class="rack-track" id="rack-track">
+            <!-- Populated by rack.js -->
+          </div>
+        </div>
+
+        <div class="rack-scrubber-wrap">
+          <span class="mono-tag" id="rack-index-readout">01 / 11</span>
+          <div class="rack-ruler" id="rack-ruler" role="slider" aria-label="Scroll keychain rack" aria-valuemin="1" aria-valuemax="11" aria-valuenow="1" tabindex="0">
+            <div class="rack-ticks" id="rack-ticks"></div>
+            <div class="rack-thumb" id="rack-thumb"></div>
+          </div>
+          <span class="mono-tag muted-tag">DRAG THE WHEEL</span>
+        </div>
+      </section>
+
+      <!-- SECTION 5: Q&A -->
+      <section id="qa" class="section-qa" data-theme="light">
+        <div class="qa-container">
+          <div class="qa-left">
+            <div class="mono-tag muted-tag">THE LITTLE POUR — FAQ</div>
+            <h2 class="display-heading">QUESTIONS<br />&amp; ANSWERS</h2>
+          </div>
+          <div class="qa-list" id="qa-list">
+            <details class="qa-item" open>
+              <summary>Are the resin keychains safe for kids?</summary>
+              <p>Yes! Once fully UV-cured, every keychain is solid, non-toxic, BPA-free, and hand-sanded so there are no sharp edges on backpacks or little hands.</p>
+            </details>
+            <details class="qa-item">
+              <summary>Can I customize any initial or kid's name?</summary>
+              <p>Absolutely. Choose any letter A–Z or custom name tag like "Mira", plus your favorite pastel shade, pressed petals, or gold glitter flakes.</p>
+            </details>
+            <details class="qa-item">
+              <summary>How do I inquire or confirm my order?</summary>
+              <p>Click "Ask Inquiry" on any product or your 3-Pack box, enter your mobile number and email, and choose either Ask Inquiry or Confirm Order with your delivery address.</p>
+            </details>
+            <details class="qa-item">
+              <summary>Will the keyring hold up on a school backpack?</summary>
+              <p>Every charm is fitted with sturdy gold-plated jump rings and a strong split keyring built for daily school-bag adventures.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 6: JOIN / CUSTOM ORDER -->
+      <section id="join" class="section-join" data-theme="dark">
+        <div class="join-inner">
+          <div class="mono-tag muted-light">CUSTOM CREATIONS — PARTY &amp; GIFT DROPS</div>
+          <h2 class="join-title">CREATE SOMETHING<br />PERSONAL</h2>
+          <p class="join-sub">Drop your email or open an inquiry for custom kid name tags, birthday party favors, and new resin drops.</p>
+
+          <form class="join-form" id="join-form">
+            <input type="email" id="join-email" placeholder="info@thelittlepour.in" required aria-label="Email address" />
+            <button type="submit" class="cta-pill">Request custom order</button>
+          </form>
+          <div class="join-feedback mono-tag" id="join-feedback" aria-live="polite"></div>
+
+          <div class="contact-strip">
+            <a href="tel:9016289684" class="contact-chip">
+              <span class="mono-tag">CALL / WHATSAPP</span>
+              <strong>9016289684</strong>
+            </a>
+            <a href="mailto:info@thelittlepour.in" class="contact-chip">
+              <span class="mono-tag">EMAIL US</span>
+              <strong>info@thelittlepour.in</strong>
+            </a>
+          </div>
+        </div>
+
+        <footer class="site-footer">
+          <span class="mono-tag">THE LITTLE POUR — KIDS RESIN KEYCHAIN STUDIO</span>
+          <span class="mono-tag">9016289684 • INFO@THELITTLEPOUR.IN</span>
+        </footer>
+      </section>
+    </main>
+
+    <!-- INQUIRY & CONFIRM ORDER MODAL -->
+    <div id="inquiry-modal" class="modal-backdrop" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="inquiry-modal-title">
+      <div class="modal-card">
+        <button id="inquiry-close" class="modal-close" type="button" aria-label="Close inquiry form">×</button>
+        <div class="mono-tag muted-tag">THE LITTLE POUR — 9016289684 • INFO@THELITTLEPOUR.IN</div>
+        <h2 class="modal-title" id="inquiry-modal-title">Purchase Inquiry &amp; Order</h2>
+
+        <form id="inquiry-form" class="inquiry-form">
+          <div class="mode-switch" role="radiogroup" aria-label="Request type">
+            <label class="mode-option">
+              <input type="radio" name="orderMode" value="inquiry" checked />
+              <span>Ask Inquiry</span>
+            </label>
+            <label class="mode-option">
+              <input type="radio" name="orderMode" value="confirm" />
+              <span>Confirm Order</span>
+            </label>
+          </div>
+
+          <div class="form-grid">
+            <label class="field">
+              <span>Full Name *</span>
+              <input type="text" id="inq-name" name="name" placeholder="e.g. Priya Sharma" required />
+            </label>
+
+            <label class="field">
+              <span>Mobile Number *</span>
+              <input type="tel" id="inq-mobile" name="mobile" placeholder="e.g. +91 98765 43210" required />
+            </label>
+
+            <label class="field">
+              <span>Email ID *</span>
+              <input type="email" id="inq-email" name="email" placeholder="you@example.com" required />
+            </label>
+
+            <label class="field">
+              <span>Select Product *</span>
+              <select id="inq-product" name="product" required></select>
+            </label>
+
+            <label class="field">
+              <span>Quantity *</span>
+              <input type="number" id="inq-qty" name="qty" min="1" max="100" value="1" required />
+            </label>
+
+            <label class="field">
+              <span>Custom Initial / Name / Color Note</span>
+              <input type="text" id="inq-note" name="note" placeholder="e.g. Letter M, pastel pink" />
+            </label>
+          </div>
+
+          <div id="address-section" class="address-section" hidden>
+            <div class="mono-tag muted-tag" style="margin-bottom:10px;">DELIVERY ADDRESS (REQUIRED TO CONFIRM ORDER)</div>
+            <div class="form-grid">
+              <label class="field field-full">
+                <span>Street Address / House No. *</span>
+                <textarea id="inq-address" name="address" rows="2" placeholder="House / Flat No., Street, Landmark"></textarea>
+              </label>
+              <label class="field">
+                <span>City *</span>
+                <input type="text" id="inq-city" name="city" placeholder="e.g. Mumbai" />
+              </label>
+              <label class="field">
+                <span>Pincode / Postal Code *</span>
+                <input type="text" id="inq-pincode" name="pincode" placeholder="e.g. 400001" />
+              </label>
+            </div>
+          </div>
+
+          <button type="submit" class="cta-pill modal-submit" id="inq-submit-btn">Send Inquiry</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- ORDERS & INQUIRIES SIDE DRAWER -->
+    <aside id="orders-drawer" class="orders-drawer" hidden aria-hidden="true" aria-label="Submitted Inquiries and Orders">
+      <div class="orders-drawer-panel">
+        <div class="orders-drawer-head">
+          <div>
+            <div class="mono-tag muted-tag">YOUR STUDIO LOG</div>
+            <h3 class="orders-drawer-title">Inquiries &amp; Orders</h3>
+          </div>
+          <button id="orders-close" class="modal-close" type="button" aria-label="Close orders panel">×</button>
+        </div>
+
+        <div id="orders-list" class="orders-list">
+          <!-- Populated by inquiry.js -->
+        </div>
+
+        <div class="orders-drawer-foot">
+          <button id="new-inquiry-from-drawer" class="cta-pill" type="button">+ New Inquiry</button>
+          <button id="clear-orders-btn" class="pill-btn light-pill" type="button">Clear All</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
