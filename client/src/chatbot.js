@@ -1,38 +1,113 @@
 const KNOWLEDGE_BASE = [
   {
-    keys: ['explore', 'product', 'collection', 'keychain', 'charm', 'bookmark', 'what do you sell', 'items', 'catalog'],
-    answer:
-      'We craft 11 handmade resin pieces for kids & gifting: Custom Initial Keychains ("L", "A"), Blush Heart, Custom Name Tags ("Mira"), Blossom & Cherry Medallions, Sage Leaf Hexagon, Hydrangea Teardrop, and Storybook / Daisy / Gold-Flake Bookmarks!',
-    cta: { label: 'View Collection', action: 'shop' },
+    keys: ['explore', 'product', 'collection', 'catalog', 'what do you sell', 'items'],
+    intro: 'We make four kinds of pieces:',
+    bullets: [
+      { label: 'Resin keychains', action: 'ask', query: 'Keychains' },
+      { label: 'Resin pendants', action: 'ask', query: 'Pendants' },
+      { label: 'Resin bookmarks', action: 'ask', query: 'Bookmarks' },
+      { label: 'Custom creations', action: 'ask', query: 'Request a custom design' },
+    ],
+    outro: 'What are you looking for? You can type something like “initial keychain” or “floral bookmark”.',
+    followUps: ['Keychains', 'Pendants', 'Bookmarks', 'Gift ideas'],
   },
   {
-    keys: ['custom', 'design', 'initial', 'name', 'letter', 'personal', 'party', 'birthday', 'bulk'],
-    answer:
-      'Yes! You can customize any letter A–Z, a kid’s name (like "Mira"), pastel color, pressed petals, or gold flakes. We also make 3-Pack Gift Boxes and Birthday Party Favor sets.',
-    cta: { label: 'Open Custom Inquiry', action: 'inquiry' },
+    keys: ['keychain', 'initial', 'heart', 'mira', 'name tag', 'backpack'],
+    intro: 'Our kids & gift resin keychains include:',
+    bullets: [
+      { label: 'Initial "L" & "A" Blush Charms', action: 'inquiry', product: 'INITIAL "L" CHARM' },
+      { label: 'Blush Heart Keychain', action: 'inquiry', product: 'BLUSH HEART' },
+      { label: 'Custom Name "Mira" Tag', action: 'inquiry', product: 'CUSTOM NAME "MIRA"' },
+    ],
+    outro: 'Tap any piece above to send an inquiry, or tell me which letter or name you’d like!',
+    followUps: ['Request a custom design', 'How do orders work?', 'Gift ideas'],
+  },
+  {
+    keys: ['pendant', 'medallion', 'teardrop', 'hydrangea', 'blossom', 'sage', 'coaster'],
+    intro: 'Our floral medallions & pendants:',
+    bullets: [
+      { label: 'Blossom Medallion', action: 'inquiry', product: 'BLOSSOM MEDALLION' },
+      { label: 'Hydrangea Teardrop', action: 'inquiry', product: 'HYDRANGEA TEARDROP' },
+      { label: 'Sage Leaf Hexagon', action: 'inquiry', product: 'SAGE LEAF HEXAGON' },
+      { label: 'Cherry Blossom Round', action: 'inquiry', product: 'CHERRY BLOSSOM' },
+    ],
+    outro: 'Each piece seals real pressed blooms and gold flakes in glass-clear resin.',
+    followUps: ['Bookmarks', 'Request a custom design', 'How do orders work?'],
+  },
+  {
+    keys: ['bookmark', 'daisy', 'storybook', 'gold flake', 'book'],
+    intro: 'Our handcrafted resin bookmarks:',
+    bullets: [
+      { label: 'Storybook Bookmark (Kids)', action: 'inquiry', product: 'STORYBOOK BOOKMARK' },
+      { label: 'Daisy Meadow Bookmark', action: 'inquiry', product: 'DAISY MEADOW BOOKMARK' },
+      { label: 'Gold Flake "A" Bookmark', action: 'inquiry', product: 'GOLD FLAKE "A" BOOKMARK' },
+    ],
+    outro: 'Tap any bookmark to inquire or customize with your child’s initial.',
+    followUps: ['Keychains', 'Gift ideas', 'How do orders work?'],
+  },
+  {
+    keys: ['gift', 'box', '3-pack', 'party', 'birthday', 'favor'],
+    intro: 'Popular gift & party options:',
+    bullets: [
+      { label: '3-Pack Custom Gift Box', action: 'inquiry', product: '3-Pack Custom Gift Box' },
+      { label: 'Birthday Party Favor Set (Bulk)', action: 'inquiry', product: 'Birthday Party Favor Set' },
+      { label: 'Browse Pick-a-Charm Wall', action: 'scroll', target: '#shop' },
+    ],
+    outro: 'You can mix & match any 3 charms in our Build-a-Box section or request a bulk party quote.',
+    followUps: ['How do orders work?', 'Ask about delivery', 'Speak to our team'],
+  },
+  {
+    keys: ['custom', 'design', 'letter', 'personal', 'color'],
+    intro: 'How custom creations work:',
+    bullets: [
+      { label: 'Pick any initial A–Z or full name', action: 'inquiry', product: 'CUSTOM NAME "MIRA"' },
+      { label: 'Choose pastel blush, sage, sky, or cream', action: 'scroll', target: '#shop' },
+      { label: 'Add pressed petals or 24k gold flakes', action: 'inquiry', product: 'GOLD FLAKE "A" BOOKMARK' },
+    ],
+    outro: 'Tap a link above to open the inquiry form with your custom note.',
+    followUps: ['How do orders work?', 'Ask about delivery', 'Explore products'],
   },
   {
     keys: ['order', 'how do orders', 'buy', 'purchase', 'inquiry', 'confirm', 'cancel', 'price', 'cost'],
-    answer:
-      'Click "Ask Inquiry" on any product (or your 3-Pack Gift Box), enter your mobile number & email, and choose either "Ask Inquiry" for a quote or "Confirm Order" with your delivery address. You can also view or cancel orders anytime in the top "Orders" drawer.',
-    cta: { label: 'Ask Inquiry Now', action: 'inquiry' },
+    intro: 'Ordering is simple and inquiry-first:',
+    bullets: [
+      { label: 'Open Ask Inquiry Form', action: 'inquiry' },
+      { label: 'Choose "Ask Inquiry" for a quote', action: 'inquiry' },
+      { label: 'Choose "Confirm Order" with delivery address', action: 'confirm' },
+    ],
+    outro: 'You can view or cancel any submitted request anytime in the top "Orders" drawer.',
+    followUps: ['Ask about delivery', 'Explore products', 'Speak to our team'],
   },
   {
     keys: ['delivery', 'shipping', 'ship', 'address', 'time', 'days', 'when', 'arrive'],
-    answer:
-      'Every resin charm is poured, cured, and hand-finished to order (usually 3–5 business days before dispatch). Select "Confirm Order" in the Inquiry form to enter your delivery address, city, and pincode.',
-    cta: { label: 'Confirm an Order', action: 'confirm' },
+    intro: 'Delivery & crafting timeline:',
+    bullets: [
+      { label: 'Hand-poured & UV-cured in 3–5 days', action: 'scroll', target: '#inside' },
+      { label: 'Confirm Order with your address', action: 'confirm' },
+    ],
+    outro: 'Once confirmed, our studio shares dispatch details via phone or email.',
+    followUps: ['How do orders work?', 'Speak to our team', 'Explore products'],
   },
   {
-    keys: ['safe', 'kid', 'kids', 'child', 'material', 'resin', 'quality', 'strong', 'backpack'],
-    answer:
-      '100% kid-friendly! Once UV-cured, our resin is solid, BPA-free, non-toxic, and hand-sanded smooth with no sharp edges—fitted with sturdy gold-plated jump rings for daily school backpacks.',
+    keys: ['safe', 'kid', 'kids', 'child', 'material', 'resin', 'quality', 'strong'],
+    intro: 'Made safe for kids:',
+    bullets: [
+      { label: 'BPA-free, non-toxic UV-cured resin', action: 'scroll', target: '#inside' },
+      { label: 'Smooth hand-sanded edges & gold clasps', action: 'scroll', target: '#range' },
+    ],
+    outro: 'Built to clip securely onto school backpacks, lunchboxes, and pencil pouches.',
+    followUps: ['Keychains', 'Gift ideas', 'How do orders work?'],
   },
   {
     keys: ['team', 'contact', 'speak', 'phone', 'call', 'whatsapp', 'email', 'number', 'support', 'help'],
-    answer:
-      'You can reach The Little Pour studio directly at 9016289684 (Call / WhatsApp) or email info@thelittlepour.in. Or send us an inquiry right here!',
-    cta: { label: 'Send Inquiry', action: 'inquiry' },
+    intro: 'Reach The Little Pour studio directly:',
+    bullets: [
+      { label: 'Call / WhatsApp: 9016289684', action: 'href', href: 'tel:9016289684' },
+      { label: 'Email: info@thelittlepour.in', action: 'href', href: 'mailto:info@thelittlepour.in' },
+      { label: 'Send an online inquiry', action: 'inquiry' },
+    ],
+    outro: 'We’re happy to help with custom kids orders and birthday party sets!',
+    followUps: ['Explore products', 'Request a custom design', 'How do orders work?'],
   },
 ];
 
@@ -44,9 +119,14 @@ function findAnswer(query) {
     }
   }
   return {
-    answer:
-      'Thanks for asking! We handcraft custom kids resin keychains, name tags, and floral bookmarks. Tap "Open Inquiry" to ask about a specific piece or call/WhatsApp us at 9016289684 (info@thelittlepour.in).',
-    cta: { label: 'Open Inquiry', action: 'inquiry' },
+    intro: 'Here are quick ways I can help:',
+    bullets: [
+      { label: 'Explore our resin pieces', action: 'ask', query: 'Explore products' },
+      { label: 'Request a custom design', action: 'ask', query: 'Request a custom design' },
+      { label: 'Open Inquiry / Order form', action: 'inquiry' },
+    ],
+    outro: 'You can also call or WhatsApp 9016289684 (info@thelittlepour.in).',
+    followUps: ['Keychains', 'Pendants', 'Bookmarks', 'Gift ideas'],
   };
 }
 
@@ -69,47 +149,86 @@ export function initChatbot({ audio, onOpenInquiry, onScrollTo }) {
     }
   }
 
-  function appendMessage(text, who, cta = null) {
-    const bubble = document.createElement('div');
-    bubble.className = `chat-bubble is-${who}`;
-    bubble.textContent = text;
+  function renderQuickReplies(options) {
+    if (!options || !options.length) return;
+    quickReplies.innerHTML = options
+      .map((opt) => `<button type="button" class="quick-pill" data-q="${opt}">${opt}</button>`)
+      .join('');
+  }
 
-    if (cta) {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'chat-cta-btn';
-      btn.textContent = cta.label;
-      btn.addEventListener('click', () => {
-        if (cta.action === 'inquiry') {
-          setOpen(false);
-          onOpenInquiry?.({ mode: 'inquiry' });
-        } else if (cta.action === 'confirm') {
-          setOpen(false);
-          onOpenInquiry?.({ mode: 'confirm' });
-        } else if (cta.action === 'shop') {
-          setOpen(false);
-          onScrollTo?.('#shop');
-        }
+  function handleBulletAction(b) {
+    if (b.action === 'ask') {
+      handleQuestion(b.query || b.label);
+    } else if (b.action === 'inquiry') {
+      setOpen(false);
+      onOpenInquiry?.({ mode: 'inquiry', productName: b.product || null });
+    } else if (b.action === 'confirm') {
+      setOpen(false);
+      onOpenInquiry?.({ mode: 'confirm', productName: b.product || null });
+    } else if (b.action === 'scroll') {
+      setOpen(false);
+      onScrollTo?.(b.target || '#shop');
+    } else if (b.action === 'href' && b.href) {
+      window.location.href = b.href;
+    }
+  }
+
+  function appendUserMessage(text) {
+    const bubble = document.createElement('div');
+    bubble.className = 'chat-bubble is-user';
+    bubble.textContent = text;
+    messagesEl.appendChild(bubble);
+    messagesEl.scrollTop = messagesEl.scrollHeight;
+  }
+
+  function appendBotCard(res) {
+    const card = document.createElement('div');
+    card.className = 'chat-bubble is-bot';
+
+    const intro = document.createElement('p');
+    intro.className = 'chat-card-text';
+    intro.textContent = res.intro;
+    card.appendChild(intro);
+
+    if (res.bullets?.length) {
+      const ul = document.createElement('ul');
+      ul.className = 'chat-bullet-list';
+      res.bullets.forEach((b) => {
+        const li = document.createElement('li');
+        const link = document.createElement('button');
+        link.type = 'button';
+        link.className = 'chat-inline-link';
+        link.textContent = b.label;
+        link.addEventListener('click', () => handleBulletAction(b));
+        li.appendChild(link);
+        ul.appendChild(li);
       });
-      bubble.appendChild(document.createElement('br'));
-      bubble.appendChild(btn);
+      card.appendChild(ul);
     }
 
-    messagesEl.appendChild(bubble);
+    if (res.outro) {
+      const outro = document.createElement('p');
+      outro.className = 'chat-card-text';
+      outro.textContent = res.outro;
+      card.appendChild(outro);
+    }
+
+    messagesEl.appendChild(card);
     messagesEl.scrollTop = messagesEl.scrollHeight;
   }
 
   function handleQuestion(question) {
     const trimmed = question.trim();
     if (!trimmed) return;
-    appendMessage(trimmed, 'user');
+    appendUserMessage(trimmed);
     audio.playPop(380, 0.05);
 
     const match = findAnswer(trimmed);
     setTimeout(() => {
-      appendMessage(match.answer, 'bot', match.cta || null);
+      appendBotCard(match);
+      if (match.followUps) renderQuickReplies(match.followUps);
       audio.playPop(500, 0.06);
-    }, 240);
+    }, 220);
   }
 
   toggleBtn.addEventListener('click', () => {
