@@ -37,7 +37,8 @@ const FALLBACK_REELS = [
   {
     id: 'reel-2',
     caption: 'Blush Heart & Custom Initial "L" fresh out of the UV cure 🌸',
-    media_type: 'IMAGE',
+    media_type: 'VIDEO',
+    media_url: '/insta/StorySaver.net-thelittlepour.in-Video-1798020112353.mp4',
     thumbnail_url: '/products/heart-blush.png',
     permalink: 'https://www.instagram.com/the_little_pour/',
     tag: 'THE LITTLE POUR FINDS',
