@@ -22,6 +22,42 @@ const PORT = process.env.PORT || 5000;
 const MONGODB_URI = process.env.MONGODB_URI;
 
 let useMongo = false;
+let reelsCache = { ts: 0, data: null };
+
+const FALLBACK_REELS = [
+  {
+    id: 'reel-1',
+    caption: 'Packaging your custom blush initial keychains with love ✨ @the_little_pour',
+    media_type: 'IMAGE',
+    thumbnail_url: '/products/kids-backpack.jpg',
+    permalink: 'https://www.instagram.com/the_little_pour/',
+    tag: 'PACKAGING SO GOOD',
+  },
+  {
+    id: 'reel-2',
+    caption: 'Blush Heart & Custom Initial "L" fresh out of the UV cure 🌸',
+    media_type: 'IMAGE',
+    thumbnail_url: '/products/heart-blush.png',
+    permalink: 'https://www.instagram.com/the_little_pour/',
+    tag: 'THE LITTLE POUR FINDS',
+  },
+  {
+    id: 'reel-3',
+    caption: 'Pressed cherry blossom & gold leaf medallions ready for school bags 💛',
+    media_type: 'IMAGE',
+    thumbnail_url: '/products/blossom-disc.png',
+    permalink: 'https://www.instagram.com/the_little_pour/',
+    tag: 'HAND-POURED RESIN',
+  },
+  {
+    id: 'reel-4',
+    caption: 'Custom kid name tags & daisy meadow bookmarks made to order 🎀',
+    media_type: 'IMAGE',
+    thumbnail_url: '/products/daisy-bookmark.jpg',
+    permalink: 'https://www.instagram.com/the_little_pour/',
+    tag: '@THE_LITTLE_POUR',
+  },
+];
 
 app.use(cors());
 app.use(express.json());
@@ -39,6 +75,60 @@ function writeLocalDb(data) {
   fs.mkdirSync(DATA_DIR, { recursive: true });
   fs.writeFileSync(DB_FILE, JSON.stringify(data, null, 2));
 }
+
+// Instagram Reels feed (live via Instagram Graph API when INSTAGRAM_ACCESS_TOKEN is set)
+app.get('/api/instagram/reels', async (_req, res) => {
+  const token = process.env.INSTAGRAM_ACCESS_TOKEN;
+  const handle = process.env.INSTAGRAM_HANDLE || 'the_little_pour';
+
+  if (!token) {
+    return res.json({
+      ok: true,
+      source: 'curated',
+      handle,
+      reels: FALLBACK_REELS,
+    });
+  }
+
+  // Return 5-minute cached response if fresh
+  if (reelsCache.data && Date.now() - reelsCache.ts < 5 * 60 * 1000) {
+    return res.json(reelsCache.data);
+  }
+
+  try {
+    const fields = 'id,caption,media_type,media_product_type,media_url,thumbnail_url,permalink,timestamp';
+    const url = `https://graph.instagram.com/me/media?fields=${fields}&limit=16&access_token=${encodeURIComponent(token)}`;
+    const igRes = await fetch(url);
+    const igJson = await igRes.json();
+
+    if (!igRes.ok || igJson.error) {
+      throw new Error(igJson.error?.message || `Instagram API ${igRes.status}`);
+    }
+
+    const allMedia = Array.isArray(igJson.data) ? igJson.data : [];
+    const videos = allMedia.filter(
+      (m) => m.media_product_type === 'REELS' || m.media_type === 'VIDEO'
+    );
+    const picked = (videos.length ? videos : allMedia).slice(0, 8);
+
+    const payload = {
+      ok: true,
+      source: 'instagram',
+      handle,
+      reels: picked.length ? picked : FALLBACK_REELS,
+    };
+    reelsCache = { ts: Date.now(), data: payload };
+    return res.json(payload);
+  } catch (err) {
+    console.warn('Instagram Graph API error, serving fallback:', err.message);
+    return res.json({
+      ok: true,
+      source: 'curated',
+      handle,
+      reels: FALLBACK_REELS,
+    });
+  }
+});
 
 // Root & Health check
 app.get('/', (_req, res) => {

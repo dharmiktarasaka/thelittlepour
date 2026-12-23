@@ -290,6 +290,28 @@
         </div>
       </section>
 
+      <!-- SECTION 4B: INSTAGRAM REELS ("LITTLE MOMENTS, LOVELY FINDS") -->
+      <section id="reels" class="section-reels" data-theme="light">
+        <div class="reels-inner">
+          <div class="reels-head">
+            <h2 class="reels-heading">Little Moments, Lovely Finds</h2>
+            <a
+              id="reels-handle-link"
+              class="reels-handle mono-tag"
+              href="https://www.instagram.com/the_little_pour/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              @THE_LITTLE_POUR ON INSTAGRAM ↗
+            </a>
+          </div>
+
+          <div class="reels-grid" id="reels-grid">
+            <!-- Populated by reels.js -->
+          </div>
+        </div>
+      </section>
+
       <!-- SECTION 5: Q&A -->
       <section id="qa" class="section-qa" data-theme="light">
         <div class="qa-container">
@@ -445,6 +467,18 @@
         </div>
       </div>
     </aside>
+
+    <!-- INSTAGRAM REEL VIEWER MODAL -->
+    <div id="reel-modal" class="modal-backdrop" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-label="Instagram Reel">
+      <div class="reel-modal-card">
+        <button id="reel-modal-close" class="modal-close" type="button" aria-label="Close reel">×</button>
+        <div id="reel-modal-media" class="reel-modal-media"></div>
+        <p id="reel-modal-caption" class="reel-modal-caption"></p>
+        <a id="reel-modal-link" class="cta-pill" href="https://www.instagram.com/the_little_pour/" target="_blank" rel="noopener noreferrer">
+          Watch on Instagram ↗
+        </a>
+      </div>
+    </div>
 
     <!-- LITTLE POUR ASSISTANT CHATBOT -->
     <div class="chatbot-root" id="chatbot-root">

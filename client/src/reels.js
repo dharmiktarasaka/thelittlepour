@@ -1,0 +1,127 @@
+const API_BASE = (import.meta.env.VITE_API_URL || '').replace(/\/$/, '');
+const apiUrl = (path) => `${API_BASE}${path}`;
+
+const LOCAL_FALLBACK = [
+  {
+    id: 'reel-1',
+    caption: 'Packaging your custom blush initial keychains with love ✨ @the_little_pour',
+    media_type: 'IMAGE',
+    thumbnail_url: '/products/kids-backpack.jpg',
+    permalink: 'https://www.instagram.com/the_little_pour/',
+    tag: 'PACKAGING SO GOOD',
+  },
+  {
+    id: 'reel-2',
+    caption: 'Blush Heart & Custom Initial "L" fresh out of the UV cure 🌸',
+    media_type: 'IMAGE',
+    thumbnail_url: '/products/heart-blush.png',
+    permalink: 'https://www.instagram.com/the_little_pour/',
+    tag: 'THE LITTLE POUR FINDS',
+  },
+  {
+    id: 'reel-3',
+    caption: 'Pressed cherry blossom & gold leaf medallions ready for school bags 💛',
+    media_type: 'IMAGE',
+    thumbnail_url: '/products/blossom-disc.png',
+    permalink: 'https://www.instagram.com/the_little_pour/',
+    tag: 'HAND-POURED RESIN',
+  },
+  {
+    id: 'reel-4',
+    caption: 'Custom kid name tags & daisy meadow bookmarks made to order 🎀',
+    media_type: 'IMAGE',
+    thumbnail_url: '/products/daisy-bookmark.jpg',
+    permalink: 'https://www.instagram.com/the_little_pour/',
+    tag: '@THE_LITTLE_POUR',
+  },
+];
+
+export async function initReels({ audio }) {
+  const grid = document.getElementById('reels-grid');
+  const handleLink = document.getElementById('reels-handle-link');
+  const modal = document.getElementById('reel-modal');
+  const modalClose = document.getElementById('reel-modal-close');
+  const modalMedia = document.getElementById('reel-modal-media');
+  const modalCaption = document.getElementById('reel-modal-caption');
+  const modalLink = document.getElementById('reel-modal-link');
+
+  if (!grid) return;
+
+  let reels = LOCAL_FALLBACK;
+  let handle = 'the_little_pour';
+
+  try {
+    const res = await fetch(apiUrl('/api/instagram/reels'));
+    const data = await res.json();
+    if (data.ok && Array.isArray(data.reels) && data.reels.length) {
+      reels = data.reels;
+      if (data.handle) handle = data.handle;
+    }
+  } catch {
+    // Use local fallback if server is unreachable
+  }
+
+  if (handleLink) {
+    handleLink.href = `https://www.instagram.com/${handle}/`;
+    handleLink.textContent = `@${handle.toUpperCase()} ON INSTAGRAM ↗`;
+  }
+
+  function openReel(reel) {
+    audio?.playPop(440, 0.06);
+    modalMedia.innerHTML = '';
+
+    if (reel.media_type === 'VIDEO' && reel.media_url) {
+      const video = document.createElement('video');
+      video.src = reel.media_url;
+      video.poster = reel.thumbnail_url || '';
+      video.controls = true;
+      video.autoplay = true;
+      video.playsInline = true;
+      video.loop = true;
+      modalMedia.appendChild(video);
+    } else {
+      const img = document.createElement('img');
+      img.src = reel.thumbnail_url || reel.media_url || '/products/kids-backpack.jpg';
+      img.alt = reel.caption || 'The Little Pour Reel';
+      modalMedia.appendChild(img);
+    }
+
+    modalCaption.textContent = reel.caption || `@${handle} — Handcrafted resin moments`;
+    modalLink.href = reel.permalink || `https://www.instagram.com/${handle}/`;
+    modal.hidden = false;
+    modal.setAttribute('aria-hidden', 'false');
+  }
+
+  function closeReel() {
+    modal.hidden = true;
+    modal.setAttribute('aria-hidden', 'true');
+    modalMedia.innerHTML = '';
+  }
+
+  modalClose?.addEventListener('click', closeReel);
+  modal?.addEventListener('click', (e) => {
+    if (e.target === modal) closeReel();
+  });
+
+  grid.innerHTML = '';
+  reels.slice(0, 4).forEach((reel) => {
+    const card = document.createElement('button');
+    card.type = 'button';
+    card.className = 'reel-card';
+    card.setAttribute('aria-label', reel.caption || 'Play Instagram Reel');
+
+    const thumb = reel.thumbnail_url || reel.media_url || '/products/kids-backpack.jpg';
+
+    card.innerHTML = `
+      <img src="${thumb}" alt="${(reel.caption || 'Instagram Reel').replace(/"/g, '&quot;')}" loading="lazy" />
+      <div class="reel-scrim"></div>
+      <span class="reel-play" aria-hidden="true">▶</span>
+      <div class="reel-caption-bar">
+        <span class="reel-tag mono-tag">${reel.tag || '@' + handle}</span>
+      </div>
+    `;
+
+    card.addEventListener('click', () => openReel(reel));
+    grid.appendChild(card);
+  });
+}

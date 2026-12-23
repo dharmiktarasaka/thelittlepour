@@ -2240,3 +2240,181 @@ html, body {
 .chat-inline-link:hover {
   color: var(--espresso);
 }
+
+/* Instagram Reels Feed ("Little Moments, Lovely Finds") */
+.section-reels {
+  position: relative;
+  z-index: 10;
+  background: #FAF7F2;
+  color: var(--ink-dark);
+  padding: 84px 44px 96px;
+}
+
+.reels-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.reels-head {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.reels-heading {
+  margin: 0 0 10px;
+  font-family: var(--font-serif);
+  font-size: clamp(32px, 4.4vw, 50px);
+  font-weight: 600;
+  line-height: 1.08;
+  color: #5E5048;
+}
+
+.reels-handle {
+  display: inline-block;
+  color: #8E5A5E;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(142, 90, 94, 0.35);
+  padding-bottom: 2px;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.reels-handle:hover {
+  color: var(--espresso);
+  border-color: var(--espresso);
+}
+
+.reels-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.reel-card {
+  position: relative;
+  aspect-ratio: 9 / 16;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(38, 31, 27, 0.08);
+  padding: 0;
+  background: #EFE7DC;
+  cursor: pointer;
+  box-shadow: 0 14px 30px rgba(38, 31, 27, 0.09);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+}
+
+.reel-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 38px rgba(38, 31, 27, 0.16);
+}
+
+.reel-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.45s ease;
+}
+
+.reel-card:hover img {
+  transform: scale(1.04);
+}
+
+.reel-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(24, 18, 15, 0.56) 0%, rgba(24, 18, 15, 0) 42%);
+  pointer-events: none;
+}
+
+.reel-play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.92);
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgba(255, 252, 248, 0.88);
+  color: var(--espresso);
+  display: grid;
+  place-items: center;
+  font-size: 15px;
+  padding-left: 3px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+  opacity: 0.88;
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+.reel-card:hover .reel-play {
+  transform: translate(-50%, -50%) scale(1.06);
+  opacity: 1;
+}
+
+.reel-caption-bar {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  text-align: left;
+}
+
+.reel-tag {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 8px;
+  background: rgba(255, 252, 248, 0.9);
+  color: var(--espresso);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+/* Reel Viewer Modal */
+.reel-modal-card {
+  position: relative;
+  width: min(400px, 94vw);
+  background: var(--cream);
+  color: var(--ink-dark);
+  border-radius: 22px;
+  padding: 20px;
+  text-align: center;
+  box-shadow: 0 28px 60px rgba(0, 0, 0, 0.32);
+}
+
+.reel-modal-media {
+  width: 100%;
+  aspect-ratio: 9 / 14;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #1A1412;
+  margin-bottom: 14px;
+}
+
+.reel-modal-media video,
+.reel-modal-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.reel-modal-caption {
+  margin: 0 0 14px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--muted-dark);
+}
+
+@media (max-width: 960px) {
+  .reels-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .section-reels {
+    padding: 64px 20px 72px;
+  }
+  .reels-grid {
+    gap: 12px;
+  }
+}
