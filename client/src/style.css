@@ -2421,3 +2421,12 @@ html, body {
     gap: 12px;
   }
 }
+
+/* Keep looping video unobstructed; show play icon on hover */
+.reel-card.is-playing .reel-play {
+  opacity: 0;
+}
+
+.reel-card.is-playing:hover .reel-play {
+  opacity: 0.95;
+}

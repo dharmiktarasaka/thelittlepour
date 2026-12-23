@@ -113,18 +113,43 @@ export async function initReels({ audio }) {
 
     const thumb = reel.thumbnail_url || reel.media_url || '/products/kids-backpack.jpg';
     const isVideo = reel.media_type === 'VIDEO' && reel.media_url;
-    const mediaHtml = isVideo
-      ? `<video src="${reel.media_url}" poster="${thumb}" muted autoplay loop playsinline preload="metadata"></video>`
-      : `<img src="${thumb}" alt="${(reel.caption || 'Instagram Reel').replace(/"/g, '&quot;')}" loading="lazy" />`;
 
-    card.innerHTML = `
-      ${mediaHtml}
+    if (isVideo) {
+      card.classList.add('is-playing');
+      const video = document.createElement('video');
+      video.src = reel.media_url;
+      video.poster = thumb;
+      video.muted = true;
+      video.defaultMuted = true;
+      video.autoplay = true;
+      video.loop = true;
+      video.playsInline = true;
+      video.setAttribute('muted', '');
+      video.setAttribute('autoplay', '');
+      video.setAttribute('loop', '');
+      video.setAttribute('playsinline', '');
+      video.preload = 'auto';
+      card.appendChild(video);
+      video.play().catch(() => {});
+    } else {
+      const img = document.createElement('img');
+      img.src = thumb;
+      img.alt = reel.caption || 'Instagram Reel';
+      img.loading = 'lazy';
+      card.appendChild(img);
+    }
+
+    const overlay = document.createElement('div');
+    overlay.innerHTML = `
       <div class="reel-scrim"></div>
       <span class="reel-play" aria-hidden="true">▶</span>
       <div class="reel-caption-bar">
         <span class="reel-tag mono-tag">${reel.tag || '@' + handle}</span>
       </div>
     `;
+    while (overlay.firstElementChild) {
+      card.appendChild(overlay.firstElementChild);
+    }
 
     card.addEventListener('click', () => openReel(reel));
     grid.appendChild(card);
