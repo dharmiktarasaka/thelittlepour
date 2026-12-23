@@ -11,6 +11,6 @@ services:
       - key: INSTAGRAM_ACCESS_TOKEN
         sync: false
       - key: INSTAGRAM_HANDLE
-        value: the_little_pour
+        value: thelittlepour.in
       - key: PORT
         value: 5000

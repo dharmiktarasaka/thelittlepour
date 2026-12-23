@@ -9,7 +9,7 @@
 3. Add Environment Variable in Render:
    - `MONGODB_URI`: your MongoDB Atlas connection string (`mongodb+srv://...`)
    - `INSTAGRAM_ACCESS_TOKEN` *(optional, for live Instagram Reels)*: your Instagram Graph API / Basic Display access token
-   - `INSTAGRAM_HANDLE` *(optional)*: `the_little_pour`
+   - `INSTAGRAM_HANDLE` *(optional)*: `thelittlepour.in`
 4. In **MongoDB Atlas** → **Network Access**, allow `0.0.0.0/0` so Render's dynamic IPs can connect.
 5. Copy your deployed Render URL (e.g. `https://little-pour-server.onrender.com`).
 

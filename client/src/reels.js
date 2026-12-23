@@ -4,11 +4,11 @@ const apiUrl = (path) => `${API_BASE}${path}`;
 const LOCAL_FALLBACK = [
   {
     id: 'reel-1',
-    caption: 'Packaging your custom blush initial keychains with love ✨ @the_little_pour',
+    caption: 'Packaging your custom blush initial keychains with love ✨ @thelittlepour.in',
     media_type: 'VIDEO',
     media_url: '/insta/AQPPNspNifBU46I_nufZLyju0X-GuO1Z446tgD153Zvn3MMN6AukXGgq65RUqlXFQXqOlTsAMBehRMoSN0WOuEn_YWllUTkzr7bMSEs.mp4',
     thumbnail_url: '/products/kids-backpack.jpg',
-    permalink: 'https://www.instagram.com/the_little_pour/',
+    permalink: 'https://www.instagram.com/thelittlepour.in/',
     tag: 'PACKAGING SO GOOD',
   },
   {
@@ -17,7 +17,7 @@ const LOCAL_FALLBACK = [
     media_type: 'VIDEO',
     media_url: '/insta/StorySaver.net-thelittlepour.in-Video-1798020112353.mp4',
     thumbnail_url: '/products/heart-blush.png',
-    permalink: 'https://www.instagram.com/the_little_pour/',
+    permalink: 'https://www.instagram.com/thelittlepour.in/',
     tag: 'THE LITTLE POUR FINDS',
   },
   {
@@ -25,7 +25,7 @@ const LOCAL_FALLBACK = [
     caption: 'Pressed cherry blossom & gold leaf medallions ready for school bags 💛',
     media_type: 'IMAGE',
     thumbnail_url: '/products/blossom-disc.png',
-    permalink: 'https://www.instagram.com/the_little_pour/',
+    permalink: 'https://www.instagram.com/thelittlepour.in/',
     tag: 'HAND-POURED RESIN',
   },
   {
@@ -33,8 +33,8 @@ const LOCAL_FALLBACK = [
     caption: 'Custom kid name tags & daisy meadow bookmarks made to order 🎀',
     media_type: 'IMAGE',
     thumbnail_url: '/products/daisy-bookmark.jpg',
-    permalink: 'https://www.instagram.com/the_little_pour/',
-    tag: '@THE_LITTLE_POUR',
+    permalink: 'https://www.instagram.com/thelittlepour.in/',
+    tag: '@THELITTLEPOUR.IN',
   },
 ];
 
@@ -50,7 +50,7 @@ export async function initReels({ audio }) {
   if (!grid) return;
 
   let reels = LOCAL_FALLBACK;
-  let handle = 'the_little_pour';
+  let handle = 'thelittlepour.in';
 
   try {
     const res = await fetch(apiUrl('/api/instagram/reels'));

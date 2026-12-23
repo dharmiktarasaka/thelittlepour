@@ -27,11 +27,11 @@ let reelsCache = { ts: 0, data: null };
 const FALLBACK_REELS = [
   {
     id: 'reel-1',
-    caption: 'Packaging your custom blush initial keychains with love ✨ @the_little_pour',
+    caption: 'Packaging your custom blush initial keychains with love ✨ @thelittlepour.in',
     media_type: 'VIDEO',
     media_url: '/insta/AQPPNspNifBU46I_nufZLyju0X-GuO1Z446tgD153Zvn3MMN6AukXGgq65RUqlXFQXqOlTsAMBehRMoSN0WOuEn_YWllUTkzr7bMSEs.mp4',
     thumbnail_url: '/products/kids-backpack.jpg',
-    permalink: 'https://www.instagram.com/the_little_pour/',
+    permalink: 'https://www.instagram.com/thelittlepour.in/',
     tag: 'PACKAGING SO GOOD',
   },
   {
@@ -40,7 +40,7 @@ const FALLBACK_REELS = [
     media_type: 'VIDEO',
     media_url: '/insta/StorySaver.net-thelittlepour.in-Video-1798020112353.mp4',
     thumbnail_url: '/products/heart-blush.png',
-    permalink: 'https://www.instagram.com/the_little_pour/',
+    permalink: 'https://www.instagram.com/thelittlepour.in/',
     tag: 'THE LITTLE POUR FINDS',
   },
   {
@@ -48,7 +48,7 @@ const FALLBACK_REELS = [
     caption: 'Pressed cherry blossom & gold leaf medallions ready for school bags 💛',
     media_type: 'IMAGE',
     thumbnail_url: '/products/blossom-disc.png',
-    permalink: 'https://www.instagram.com/the_little_pour/',
+    permalink: 'https://www.instagram.com/thelittlepour.in/',
     tag: 'HAND-POURED RESIN',
   },
   {
@@ -56,8 +56,8 @@ const FALLBACK_REELS = [
     caption: 'Custom kid name tags & daisy meadow bookmarks made to order 🎀',
     media_type: 'IMAGE',
     thumbnail_url: '/products/daisy-bookmark.jpg',
-    permalink: 'https://www.instagram.com/the_little_pour/',
-    tag: '@THE_LITTLE_POUR',
+    permalink: 'https://www.instagram.com/thelittlepour.in/',
+    tag: '@THELITTLEPOUR.IN',
   },
 ];
 
@@ -81,7 +81,7 @@ function writeLocalDb(data) {
 // Instagram Reels feed (live via Instagram Graph API when INSTAGRAM_ACCESS_TOKEN is set)
 app.get('/api/instagram/reels', async (_req, res) => {
   const token = process.env.INSTAGRAM_ACCESS_TOKEN;
-  const handle = process.env.INSTAGRAM_HANDLE || 'the_little_pour';
+  const handle = process.env.INSTAGRAM_HANDLE || 'thelittlepour.in';
 
   if (!token) {
     return res.json({
