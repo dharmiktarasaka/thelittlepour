@@ -2291,6 +2291,7 @@ html, body {
 
 .reel-card {
   position: relative;
+  width: 100%;
   aspect-ratio: 9 / 16;
   border-radius: 16px;
   overflow: hidden;
@@ -2307,7 +2308,8 @@ html, body {
   box-shadow: 0 20px 38px rgba(38, 31, 27, 0.16);
 }
 
-.reel-card img {
+.reel-card img,
+.reel-card video {
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -2315,7 +2317,8 @@ html, body {
   transition: transform 0.45s ease;
 }
 
-.reel-card:hover img {
+.reel-card:hover img,
+.reel-card:hover video {
   transform: scale(1.04);
 }
 

@@ -28,7 +28,8 @@ const FALLBACK_REELS = [
   {
     id: 'reel-1',
     caption: 'Packaging your custom blush initial keychains with love ✨ @the_little_pour',
-    media_type: 'IMAGE',
+    media_type: 'VIDEO',
+    media_url: '/insta/AQPPNspNifBU46I_nufZLyju0X-GuO1Z446tgD153Zvn3MMN6AukXGgq65RUqlXFQXqOlTsAMBehRMoSN0WOuEn_YWllUTkzr7bMSEs.mp4',
     thumbnail_url: '/products/kids-backpack.jpg',
     permalink: 'https://www.instagram.com/the_little_pour/',
     tag: 'PACKAGING SO GOOD',

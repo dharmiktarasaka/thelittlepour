@@ -5,7 +5,8 @@ const LOCAL_FALLBACK = [
   {
     id: 'reel-1',
     caption: 'Packaging your custom blush initial keychains with love ✨ @the_little_pour',
-    media_type: 'IMAGE',
+    media_type: 'VIDEO',
+    media_url: '/insta/AQPPNspNifBU46I_nufZLyju0X-GuO1Z446tgD153Zvn3MMN6AukXGgq65RUqlXFQXqOlTsAMBehRMoSN0WOuEn_YWllUTkzr7bMSEs.mp4',
     thumbnail_url: '/products/kids-backpack.jpg',
     permalink: 'https://www.instagram.com/the_little_pour/',
     tag: 'PACKAGING SO GOOD',
@@ -111,9 +112,13 @@ export async function initReels({ audio }) {
     card.setAttribute('aria-label', reel.caption || 'Play Instagram Reel');
 
     const thumb = reel.thumbnail_url || reel.media_url || '/products/kids-backpack.jpg';
+    const isVideo = reel.media_type === 'VIDEO' && reel.media_url;
+    const mediaHtml = isVideo
+      ? `<video src="${reel.media_url}" poster="${thumb}" muted autoplay loop playsinline preload="metadata"></video>`
+      : `<img src="${thumb}" alt="${(reel.caption || 'Instagram Reel').replace(/"/g, '&quot;')}" loading="lazy" />`;
 
     card.innerHTML = `
-      <img src="${thumb}" alt="${(reel.caption || 'Instagram Reel').replace(/"/g, '&quot;')}" loading="lazy" />
+      ${mediaHtml}
       <div class="reel-scrim"></div>
       <span class="reel-play" aria-hidden="true">▶</span>
       <div class="reel-caption-bar">
